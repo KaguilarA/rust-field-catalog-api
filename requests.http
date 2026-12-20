@@ -1,0 +1,30 @@
+@baseUrl = http://localhost:3101
+
+### Health
+GET {{baseUrl}}/health
+
+### OpenAPI
+GET {{baseUrl}}/openapi.json
+
+### Buscar productos
+GET {{baseUrl}}/products
+
+### Buscar productos (contrato móvil)
+GET {{baseUrl}}/products/search?q=phone&limit=2&skip=0
+
+### Crear producto
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "title": "Interview Product",
+  "description": "Producto de ejemplo",
+  "priceCents": 1299,
+  "category": "accessories",
+  "thumbnail": "",
+  "rating": 4.5
+}
+
+### Listar favoritos de la demo
+GET {{baseUrl}}/favorites
+
