@@ -1,31 +1,7 @@
-use crate::error::ApiError;
-use serde::{Deserialize, Serialize};
-
-#[derive(Debug, Clone, Serialize, sqlx::FromRow)]
-#[serde(rename_all = "camelCase")]
-pub struct Product {
-    pub id: i64,
-    pub title: String,
-    pub description: String,
-    pub price_cents: i64,
-    pub category: String,
-    pub thumbnail: String,
-    pub rating: f64,
-    // A presentation field matching the existing mobile Product contract.
-    pub price: f64,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct ProductInput {
-    pub title: String,
-    pub description: String,
-    pub price_cents: i64,
-    pub category: String,
-    #[serde(default)]
-    pub thumbnail: String,
-    pub rating: f64,
-}
+use crate::{
+    errors::api_error::ApiError,
+    interfaces::product::{input::ProductInput, query::Search},
+};
 
 impl ProductInput {
     pub fn validate(mut self) -> Result<Self, ApiError> {
@@ -61,15 +37,6 @@ impl ProductInput {
     }
 }
 
-#[derive(Deserialize, Default)]
-pub struct Search {
-    #[serde(default)]
-    pub q: String,
-    #[serde(default)]
-    pub skip: i64,
-    pub limit: Option<i64>,
-    pub category: Option<String>,
-}
 impl Search {
     pub fn validate(self) -> Result<Self, ApiError> {
         if self.q.chars().count() > 120

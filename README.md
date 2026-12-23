@@ -35,19 +35,30 @@ Invoke-RestMethod http://localhost:3101/openapi.json
 
 Especificación completa: [openapi.json](openapi.json), también disponible mediante HTTP. Ejemplos ejecutables con VS Code REST Client: [requests.http](requests.http).
 
-## Organización
+## Organización MVC por recurso
 
 ```text
-src/main.rs        Configuración, arranque y apagado ordenado
-src/lib.rs         Router, estado y middleware
-src/routes.rs      Extractores y respuestas HTTP
-src/domain.rs      DTOs, tipos y validaciones
-src/repository.rs  Consultas con parámetros y persistencia
-src/db.rs          Pool y migraciones
-src/error.rs       Errores tipados y respuestas JSON
-migrations/       Esquema y restricciones de SQLite
-tests/api.rs      Pruebas HTTP con bases temporales reales
+src/
+  main.rs                           Entrada del ejecutable
+  lib.rs                            Módulos y API pública del crate
+  api/router.rs                        Composición del Router
+  api/server.rs                     Arranque y apagado ordenado
+  routes/<recurso>/routes.rs         Registro de endpoints
+  controllers/<recurso>/controller.rs  Entrada/salida HTTP
+  services/<recurso>/service.rs      Casos de uso y reglas
+  repositories/<recurso>/repository.rs  Acceso parametrizado a SQLite
+  models/<recurso>/model.rs          Entidades y proyecciones del dominio
+  views/<recurso>/view.rs            Presentación JSON
+  interfaces/<recurso>/             DTOs de entrada y consultas
+  config/                           Runtime, base de datos y estado
+  middlewares/                      CORS, límites y extractores
+  errors/api_error.rs               Conversión central de errores
+  db/mod.rs                         Exportación del único módulo de base de datos
+migrations/                         Esquema SQLite sin cambios
+tests/                              Regresiones HTTP y transporte
 ```
+
+En esta API, las vistas son serializadores JSON. Las carpetas siguen el patrón de recursos de los otros backends: `routes/<recurso>`, `controllers/<recurso>` y `models/<recurso>`, con servicios y repositorios separados. Consulta [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para el flujo completo.
 
 ## Decisiones para conversar en la entrevista
 

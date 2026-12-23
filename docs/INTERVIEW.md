@@ -1,6 +1,6 @@
 # Entrevista: Field Catalog API
 
-Muestra un flujo completo con requests.http y después sigue routes → domain → repository.
+Muestra un flujo completo con requests.http y después sigue routes/<recurso>/routes.rs → controllers/<recurso>/controller.rs → services/<recurso>/service.rs → repositories/<recurso>/repository.rs.
 
 ## ¿Por qué SqlitePool y no Mutex<Connection>?
 
@@ -21,3 +21,9 @@ No. Es un único workspace local de demostración; para múltiples usuarios aña
 ## ¿Dónde se ve Rust?
 
 DTOs con derives de Serde, tipos explícitos, ownership al consumir y validar entradas, referencias prestadas al pool, Result con conversión From, handlers async sobre Tokio y estado clonable. Los tests ejecutan el Router sin abrir un puerto.
+
+## ¿Cómo se aplica MVC en una API Rust?
+
+`models` contiene las entidades del dominio y los datos leídos de SQLite. `controllers` adapta HTTP a casos de uso de `services`; las reglas y validaciones viven en esa capa. `views` transforma el resultado en JSON y conserva los nombres del contrato público. `routes` únicamente registra endpoints. `repositories` encapsula SQL y devuelve modelos, sin construir respuestas JSON.
+
+Los `mod.rs` declaran módulos de Rust. No simulan herencia de clases ni añaden un segundo framework: el servidor sigue siendo el mismo Router de Axum con SQLx/SQLite.
