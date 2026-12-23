@@ -21,17 +21,17 @@ Invoke-RestMethod http://localhost:3101/openapi.json
 
 ## Rutas
 
-| Ruta | Función |
-| --- | --- |
-| `GET /products` | Buscar productos |
-| `GET /products/search` | Buscar productos (contrato móvil) |
-| `POST /products` | Crear producto |
-| `GET /products/{id}` | Consultar producto |
-| `PUT /products/{id}` | Reemplazar producto |
-| `DELETE /products/{id}` | Eliminar producto |
-| `GET /favorites` | Listar favoritos de la demo |
-| `PUT /favorites/{id}` | Guardar favorito (idempotente) |
-| `DELETE /favorites/{id}` | Quitar favorito (idempotente) |
+| Ruta                     | Función                           |
+| ------------------------ | --------------------------------- |
+| `GET /products`          | Buscar productos                  |
+| `GET /products/search`   | Buscar productos (contrato móvil) |
+| `POST /products`         | Crear producto                    |
+| `GET /products/{id}`     | Consultar producto                |
+| `PUT /products/{id}`     | Reemplazar producto               |
+| `DELETE /products/{id}`  | Eliminar producto                 |
+| `GET /favorites`         | Listar favoritos de la demo       |
+| `PUT /favorites/{id}`    | Guardar favorito (idempotente)    |
+| `DELETE /favorites/{id}` | Quitar favorito (idempotente)     |
 
 Especificación completa: [openapi.json](openapi.json), también disponible mediante HTTP. Ejemplos ejecutables con VS Code REST Client: [requests.http](requests.http).
 
@@ -82,18 +82,18 @@ Las pruebas HTTP pasan por el Router real con `tower::ServiceExt::oneshot`, migr
 
 ## Configuración
 
-| Variable | Valor predeterminado |
-| --- | --- |
-| `BIND_ADDRESS` | `127.0.0.1:3101` |
-| `DATABASE_PATH` | `data/app.db` |
-| `CORS_ORIGIN` | `http://localhost:8081` |
-| `RUST_LOG` | `info` |
+| Variable        | Valor predeterminado    |
+| --------------- | ----------------------- |
+| `BIND_ADDRESS`  | `127.0.0.1:3101`        |
+| `DATABASE_PATH` | `data/app.db`           |
+| `CORS_ORIGIN`   | `http://localhost:8081` |
+| `RUST_LOG`      | `info`                  |
 
 Se leen variables del proceso; no se carga `.env` automáticamente. Los cuerpos JSON tienen un límite de 32 KiB. Los errores de dominio y extractores JSON/query usan `{"error":{"code":"...","message":"..."}}`. No se exponen detalles de SQL en las respuestas.
 
 ## React Native
 
-La respuesta de GET /products/search contiene products y total y los campos que valida el Product móvil. Para conectarlo, reemplaza la URL base de DummyJSON en src/data/products.ts. Los favoritos remotos son opcionales: la app actual sigue guardándolos localmente.
+La respuesta de GET /products/search contiene products y total y los campos que valida el Product móvil. Para conectarlo, reemplaza la URL base de DummyJSON en src/api/catalog/products.api.ts. Los favoritos remotos son opcionales: la app actual sigue guardándolos localmente.
 
 Las apps móviles originales no se modifican en este repositorio. Para Android Emulator suele usarse `http://10.0.2.2:3101`. En un teléfono físico usa la IP LAN del equipo y configura `BIND_ADDRESS=0.0.0.0:3101`. Para web, ajusta `CORS_ORIGIN` al origen exacto de Expo.
 
@@ -109,3 +109,10 @@ El volumen conserva SQLite; el contenedor usa un usuario sin privilegios. El Doc
 ## Alcance
 
 Demo de un único workspace, sin autenticación ni aislamiento entre usuarios. Usa datos ficticios. Antes de exponerla como servicio compartido harían falta autenticación, autorización y una política de acceso por propietario. Se mantiene el binding local de forma predeterminada.
+
+## Documentación y mantenimiento
+
+- [Índice de documentación](docs/README.md): ejecución, arquitectura, datos, decisiones, integración, pruebas y entrevista.
+- [Mapa del código y README por capa](src/readme.md).
+- [Contribuir](CONTRIBUTING.md), [seguridad](SECURITY.md) e [historial](CHANGELOG.md).
+- [AGENTS.md](AGENTS.md) define las reglas del propietario; [CLAUDE.md](CLAUDE.md) referencia las mismas instrucciones.

@@ -14,3 +14,7 @@ Preserve this resource-based MVC scaffold. Read the owning source, tests and doc
 - Keep the crate's exported `app`, `db` and injected-clock entry points usable by integration tests.
 - Run `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo test --locked` before completing code changes.
 - Update `docs/ARCHITECTURE.md` and the owning README when architecture or behavior changes.
+
+## Documentation scaffold
+
+Preserve docs/README.md as the documentation index, CLAUDE.md as a reference to this file, and readme.md files in source layers and resource/feature modules. Update their responsibility and file links when moving code. Keep setup, data, integration, testing and decision guides consistent with implementation; do not label planned work as verified. Check relative Markdown links and never invent release, security or device-test claims.
